@@ -1,0 +1,2105 @@
+@font-face {
+  font-family: 'Pretendard-Regular';
+  src: url('https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'HakgyoansimDunggeunmisoTTF-B';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'HakgyoansimDunggeunmisoTTF-R';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+
+* {
+    outline : none;
+    /* margin: 0; */
+    user-drag: none;
+          /* 구 브라우저용 */
+    -webkit-user-drag: none;
+          /* 크롬, 사파리 */
+}
+
+body{
+    overflow: hidden;
+    font-family: 'Pretendard', sans-serif;
+}
+/* 필요에 따라 추가적인 텍스트 요소 */
+h1,
+h2,
+h3,
+p,
+div,
+span,
+input,
+button {
+  font-family: 'Pretendard';
+  font-weight: 500;
+}
+#webgl-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+}
+#tutorial{
+  display: none;
+}
+.map_intro{
+  position: fixed;
+    /* Stay in place */
+    /* Sit on top */
+    left: 0;
+    top: 0;
+  width: 1920px;
+  height: 1080px;
+  background-image: url(data/tutorial/tutorialbg.png);
+  z-index: 99999999;
+    background-size: 1920px 1080px;
+      background-repeat: no-repeat;
+      /* 이미지 반복 방지 */
+      background-position-y: -88px;
+      overflow: hidden;
+      /* 경계를 벗어난 부분 숨김 */
+}
+.tori{
+  content: "";
+  background-image: url(data/tutorial/tutorialNpc.png);
+  width: 504px;
+  height: 448px;
+  position: absolute;
+  left:50%;
+  transform: translateX(-50%);
+  top: 100px;
+}
+.tori_text_box{
+  background-image: url(data/textbg.png);
+  width: 1362px;
+  height: 280px;
+  background-size: contain;
+  background-repeat: no-repeat;
+    position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 200px;
+      font-size: 32px;
+      padding: 30px;
+  bottom: 150px;
+  color: #373737;
+  line-height: 1.65;
+  /* display: none; */
+}
+.tori_tag{
+  width: 180px !important;
+  text-align: center;
+  background-color: #FF8A8A !important;
+  color: #FFFEFA;
+  padding: 20px 61.5px !important;
+  margin: 0 !important;
+  line-height: 1;
+  top: -65px !important;
+  
+}
+.tori_text{
+  position: absolute;
+  margin-left:32px;
+  left: 50px;
+  top:70px !important;
+  font-weight: 500;
+}
+.tori_next{
+  position: absolute;
+  bottom: 220px ;
+  animation: tori_next 2s infinite !important;
+  z-index: 99999999999999 !important;
+}
+@keyframes tori_next {
+  0% {
+    bottom: 215px;
+    /* 초기 위치 */
+  }
+
+  50% {
+    bottom: 220px;
+    /* 아래로 이동 */
+  }
+
+  100% {
+    bottom: 215px;
+    /* 다시 위로 */
+  }
+}
+.tori_tri{
+  background-image: url(./data/next1.png) !important;
+  width: 32px !important;
+}
+.namebox{
+  position: absolute;
+  width: 960px;
+  height: 460px;
+  background-image: url(data/tutorial/namebox.png);
+  left: 50%;
+  top: 20%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  display: none;
+}
+#name_intro{
+  margin-top: 50px;
+  margin-bottom: 100px;
+  font-weight: bold;
+  font-size: 40px;
+}
+#name_input{
+  font-size: 32px;
+  border: 1px solid #FFEFAB;
+  border-radius: 40px;
+  padding: 10px;
+  width: 600px;
+  text-align: center;
+  background-color: #FFEFAB;
+  margin-bottom: 42px;
+}
+.namebox button{
+  font-size: 32px;
+  width: 250px;
+  height: 70px;
+  background-color: #FFCE00;
+  border: 1px solid #FFCE00;
+  border-radius: 40px;
+}
+.tori_help{
+  position: absolute;
+  display: none;
+  z-index: 1000011111111;
+  width: 1300px;
+  height: 1000px;
+  background-image: url(data/tutorial/talk_tu.png);
+  background-size: 1000px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-position-x: 450px;
+  right: 0px;
+  bottom: -100px;
+}
+
+.left{
+  left: 0 !important;
+  width: 900px;
+  background-image: url(data/tutorial/talk_tu_left.png);
+  background-position-x: -150px;
+  bottom: -50px !important;
+}
+.tori_help p{
+  position: absolute;
+  font-size: 24px;
+  left: 530px;
+  top: 330px;
+  width: 370px;
+}
+.left p{
+  left: 380px !important;
+  top: 350px !important;
+}
+.left .next_btn{
+  position: absolute;
+  top: 580px;
+  left: 730px !important;
+animation: map_next_left 2s infinite !important;
+}
+@keyframes map_next_left {
+  0% {
+    top: 580px;
+    /* 초기 위치 */
+  }
+
+  50% {
+    top: 590px;
+    /* 아래로 이동 */
+  }
+
+  100% {
+    top: 580px;
+    /* 다시 위로 */
+  }
+}
+.tori_help p{
+  position: absolute;
+  font-size: 24px;
+  left: 530px;
+  top:330px;
+  color: #7E5001;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.tori_help .next_btn{
+  position: absolute;
+  left: 910px;
+  top: 550px;
+  animation: map_next 2s infinite;
+}
+@keyframes map_next {
+  0% {
+    top: 480px;
+    /* 초기 위치 */
+  }
+
+  50% {
+    top: 490px;
+    /* 아래로 이동 */
+  }
+
+  100% {
+    top: 480px;
+    /* 다시 위로 */
+  }
+}
+#mypagebtn{
+  all : unset;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-image:url(data/mypageimage/mypageim/mypagebtn.png);
+  background-size: contain;
+  width: 50px;
+  height: 50px;
+  display: none;
+}
+#getsticker{
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: rgba(55, 55, 55, 0.5);
+}
+#get{
+  position: absolute;
+  width: 620px;
+  height: 503px;
+  background-image: url(data/mypageimage/mypageim/getballsticker.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 200px;
+
+
+}
+#BtnMaps {
+  width: 100%;
+  height: 100%;
+  z-index: 100000;
+  position: absolute;
+
+  /* 화면 전체를 덮도록 고정 위치 설정 */
+  top: 0;
+  /* 화면의 최상단으로 위치 */
+  left: 0;
+  /* 화면의 최좌측으로 위치 */
+  background-image: url(./data/mappage/btnmaps.png);
+  background-size: 1920px 1080px;
+  /* 백그라운드 이미지를 전체에 맞추어 확대/축소 */
+  background-repeat: no-repeat;
+  /* 이미지를 반복하지 않음 */
+  background-position-y: -100px;
+  /* 백그라운드 이미지가 중앙에 위치하도록 설정 */
+
+  /* display: flex; */
+  /* Flexbox를 사용 */
+  /* flex-direction: column; */
+  /* justify-content: center; */
+  /* 수평 중앙 정렬 */
+  align-items: center;
+  /* 수직 중앙 정렬 */
+
+  display: none;
+  /* 필요에 따라 주석 해제 가능 */
+}
+#shadow{
+  display: none;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-image: url(data/tutorial/map_help_bg.png);
+  background-position-y: -100px;
+    position: absolute;
+      /* 필요 시 position을 명시 */
+      top: 0;
+      left: 0;
+      pointer-events: none;
+}
+#BtnMaps h1{
+  position: absolute;
+  width: 454px;
+  height: 80px;
+  padding: 10px 10px;
+  padding-top: 20px;
+  text-align: center;
+  left: 725px;
+  top: 85px;
+  background-image: url(./data/mappage/talk.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  animation: move 2s infinite;
+}
+@keyframes move {
+  0% {
+    top: 85px;  /* 초기 위치 */
+  }
+  50% {
+    top: 95px; /* 아래로 이동 */
+  }
+  100% {
+    top: 85px;  /* 다시 위로 */
+  }
+}
+#BtnMaps button{
+  background: none;
+  position: absolute;
+  /* padding: 30px; */
+  font-size: 35px;
+  font-weight: bold;
+  margin: 10px;
+  margin-top: 200px;
+  width: 262px;
+  height: 242px;
+  /* border: 1px solid; */
+  border-radius: 30px 30px 0 0;
+  background-size: contain;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+#buttonScene0{
+  left: 190px;
+  top: 96px;
+
+}
+#buttonScene0:hover{
+  background-image: url(data/mappage/school_select.png) !important;
+  transform: scale(1.1);
+  /* transform-origin: bottom; */
+    /* 바닥을 기준으로 확대 */
+}
+#buttonScene1{
+  left: 600px;
+  top: 163px;
+}
+#buttonScene1:hover {
+  background-image: url(data/mappage/town_select.png) !important;
+  transform: scale(1.1);
+  /* transform-origin: bottom; */
+  /* 바닥을 기준으로 확대 */
+}
+#buttonScene2{
+  left: 1025px;
+  top: 312px
+}
+#buttonScene2:hover {
+  background-image: url(data/mappage/library_select.png) !important;
+  transform: scale(1.1);
+  /* transform-origin: bottom; */
+  /* 바닥을 기준으로 확대 */
+}
+#buttonScene3{
+  left: 1500px;
+  top: 81px;
+}
+#buttonScene3:hover {
+  background-image: url(data/mappage/park_select.png) !important;
+  transform: scale(1.1);
+  /* transform-origin: bottom; */
+  /* 바닥을 기준으로 확대 */
+}
+#buttonNo{
+  content: "";
+  position: fixed;
+  top:100px;
+  right: 50px;
+  width: 60px !important;
+  height: 60px !important;
+  /* border: 1px solid transparent; */
+  /* border-radius: 30px !important; */
+  padding: 5px !important;
+  margin: auto !important;
+  /* background-color: #ffffff; */
+  background-image: url(data/mappage/btnClose.png) !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.SceneTag{
+  border: 1px solid transparent;
+  border-radius: 30px;
+    position: relative;
+    top: -125px;
+    background-color: #FFFEFA;
+    padding: 10px 20px;
+
+}
+
+.loginModal1 {
+  background-image: url(./data/loginImage/mainimage.png);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 1080px;
+}
+
+/* 모달 창 스타일 */
+.modal {
+  display: none; /* 기본적으로 숨김 */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  /* background-color: rgb(0,0,0); */
+   /* Fallback color */
+  /* background-color: rgba(0,0,0,0.4); */
+   /* Black w/ opacity */
+}
+/* 모달 콘텐츠 스타일 */
+.modal-content {
+  /* background-color: #fefefe; */
+  position: fixed;
+  /* bottom: -100px; */
+  right: 10%;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; /* Could be more or less, depending on screen size */
+}
+.textModal p{
+  position: absolute;
+  bottom: 120px;
+}
+/* metaverse.css */
+
+#loadingPage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(./data/loginImage/loading.png);
+  background-size: cover;
+  background-position: center;
+  /* color: black; */
+  display: none;
+  /* Flexbox 컨테이너로 설정 */
+  justify-content: center;
+  /* 수평 중앙 정렬 */
+  align-items: center;
+  /* 수직 중앙 정렬 */
+  z-index: 9999;
+  /* 다른 요소 위로 표시되도록 설정 */
+  flex-direction: column;
+  /* 세로로 정렬 */
+}
+
+#loadimg {
+  display: block;
+  position: relative;
+  top:20%;
+  left: -20%;
+  z-index: 10000;
+  animation: fade 2s infinite; /* 애니메이션 적용 */
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0; /* 처음엔 투명 */
+  }
+  50% {
+    opacity: 1; /* 중간에 불투명 */
+  }
+  100% {
+    opacity: 0; /* 다시 투명 */
+  }
+}
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#loadback{
+  width: 70%;
+  height: 40%;
+  margin: auto;
+  background-color: #FBFBFB;
+  text-align: center;
+}
+#loadback .h1{
+  margin-top: 100px;
+}
+.spinner {
+  border: 16px solid #f3f3f3; /* Light grey */
+  border-top: 16px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  animation: spin 2s linear infinite;
+  margin: auto;
+  margin-top: 200px; /* 텍스트 아래에 공간 추가 */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#intro {
+  position: absolute;
+  top: 270px;
+  left: 630px;
+  /* 부모 요소의 왼쪽 끝에 위치 */
+  color: #373737;
+}
+#loadingPage h1 {
+  font-size: 24px;
+}
+
+/* loginContent 스타일 */
+#loginContent {
+  position: absolute;
+  /* width: 55vw; */
+  /* right: 35vw; */
+  height: 200px;
+  top : 30px;
+  left:180px;
+  padding: 0 52px;
+  border: none;
+  display: flex;
+  /* justify-content:baseline; */
+  align-items: center;
+  background-color: none;
+  margin: 0 250px 0 0 !important;
+}
+#loginContent h2{
+  margin: 0px 52px;
+  margin-left: 80px;
+  position: relative;
+  top: 15px;
+  white-space: nowrap;
+  font-weight: bold;
+}
+#intro h3,#intro h4{
+  white-space: nowrap;
+  position: relative;
+  left: -500px;
+  margin: 6px;
+  /* margin-left: 0; */
+  /* padding-left: 0; */
+  display: flex;
+  justify-content: flex-start;
+}
+#intro h4{
+  font-weight: 500;
+}
+#intro h3{
+  font-weight: bold;
+  /* margin: 13px; */
+  margin-bottom: 19px;
+}
+#loginContent h2:hover{
+  transform: scale(1.2);
+    /* 이미지 확대 */
+    transition: transform .5s;
+    /* 시간 설정 */
+}
+
+#login-logo{
+  justify-content: center;
+  margin: 0px 20px;
+}
+#login-logo:hover{
+    transform: scale(1.1);
+      /* 이미지 확대 */
+      transition: transform .5s;
+      /* 시간 설정 */
+}
+#loginpage{
+  top: 250px;
+  left: 738px;
+  position: absolute;
+  display: none;
+}
+#loginpage h1{
+  position: relative;
+  left: -140px;
+  margin-bottom: 20px;
+}
+#signupPage{
+    margin: auto;
+    position: absolute;
+    top: 200px;
+    left: 738px;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 377px;
+}
+#signupPage h1{
+    position: relative;
+      left: -6vw;
+      margin-bottom: 20px;
+}
+#signupPage h4{
+  margin: 0;
+}
+#signupForm{
+  width: 377px;
+  margin: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 5px;
+}
+#signupForm div{
+  text-align: left;
+}
+#signupForm button{
+  margin: 0px 0 !important;
+  margin-top: 30px !important;
+  height: 41px !important;
+}
+#signupForm input{
+  padding-left: 5px !important;
+  margin: 5px !important;
+  height: 41px !important;
+}
+input[type="radio"] {
+  display: none;
+}
+#signupForm label{
+  
+}
+#gender{
+  display: flex;
+  flex-direction: row;
+}
+.genderbutton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+  margin: 5px;
+  width: 26px;
+  border: 1px solid #FFFFFD;
+  border-radius: 30px;
+  background-color: #FFFFFD;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 16px;
+  /* 버튼 안의 텍스트 크기 설정 */
+}
+
+input[type="radio"]:checked+.genderbutton {
+  background-color: #4caf50;
+  color: white;
+}
+/* 애니메이션을 위한 원형 요소 */
+.circle-overlay {
+  position: absolute;
+  width: 0;
+  height: 0;
+  bottom: -50%;
+  left: 50%;
+  background-color: white; /* 흰 배경 */
+  border-radius: 50%;
+  transform: translate(-50%, 0%);
+  transition: width 1s ease, height 1s ease;
+  z-index: 2;
+}
+
+/* 애니메이션 활성화 시 크기 확대 */
+.expand-circle {
+  width: 200%;
+  height: 200%;
+}
+
+
+/* loginModal 스타일 */
+#loginModal {
+  /* background-image: url(./data/loginImage/mainbg.png); */
+  background-image: url(./data/loginImage/loginbg.png);
+  background-size: 1920px 1080px;
+  background-repeat: no-repeat; /* 이미지 반복 방지 */
+  background-position-y: -100px;
+  overflow: hidden; /* 경계를 벗어난 부분 숨김 */
+  text-align: center;
+  z-index: 1000;
+  color: #373737;
+  
+}
+#loginModal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.5);
+  /* 50% 투명도의 흰색 */
+  z-index: 1;
+  /* 배경 이미지 위, 다른 내용물 아래에 위치 */
+  pointer-events: none;
+  /* 클릭 불가능하게 설정 */
+  display: none;
+}
+#loginModal.overlay::before {
+  display: block;
+}
+#loginModal.hide-overlay::before {
+  display: none;
+}
+#loginModal * {
+  z-index: 2;
+}
+#loginModal input::placeholder{
+  color: #373737;
+}
+#loginModal #characters {
+  z-index: 10001;
+  user-drag: none;
+  /* 이미지 드래그 방지 */
+  pointer-events: none;
+  /* 클릭 이벤트 방지 */
+  position: fixed;
+  bottom: -40px;
+  /* left: 1000px; */
+  /* 부모 요소의 아래에서 550px 위로 */
+  transform: translateX(-50%);
+  /* 중앙 정렬 */
+}
+#loginModal #mini_characters {
+  z-index: 10001;
+  user-drag: none;
+  /* 이미지 드래그 방지 */
+  pointer-events: none;
+  /* 클릭 이벤트 방지 */
+  position: fixed;
+  bottom: 100px;
+  left: 500px;
+  /* 부모 요소의 아래에서 550px 위로 */
+  transform: translateX(-50%);
+  /* 중앙 정렬 */
+  display: none;
+}
+/* 새로운 백그라운드 이미지 */
+.login-background {
+  background-image: url(./data/loginImage/loginbg.png)!important; /* 교체할 이미지 */
+}
+.main-background{
+  background-image: url(./data/loginImage/mainbg.png) !important;
+    /* 교체할 이미지 */
+}
+/* ----------------------------------------------
+ * Generated by Animista on 2024-8-15 16:7:3
+ * Licensed under FreeBSD License.
+ * See http://animista.net/license for more info. 
+ * w: http://animista.net, t: @cssanimista
+ * ---------------------------------------------- */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    /* 애니메이션 시작 시 투명하게 */
+  }
+
+  to {
+    opacity: 1;
+    /* 애니메이션 끝날 때 완전히 보임 */
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s forwards;
+  /* 1초 동안 페이드 인 효과 적용, 애니메이션 종료 시 최종 상태 유지 */
+}
+/* 원래 애니메이션 */
+@-webkit-keyframes scale-up-ver-bottom {
+  0% {
+    background-size: 100%;
+    background-image: url('./data/loginImage/main.png');
+    -webkit-transform: scaleY(0.4);
+    transform: scaleY(1);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+  }
+
+  50% {
+    background-size: 100%;
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+  }
+
+  51% {
+    background-image: url('./data/loginImage/loginbg.png');
+    background-size: 100%;
+  }
+
+  100% {
+    background-size: 100%;
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+  }
+}
+
+@keyframes scale-up-ver-bottom {
+  0% {
+    background-size: 100%;
+    background-image: url('./data/loginImage/mainbg.png');
+    -webkit-transform: scaleY(0.4);
+    transform: scaleY(1);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+  }
+
+  50% {
+    background-size: 100%;
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+  }
+
+  51% {
+    background-image: url('./data/loginImage/loginbg.png');
+    background-size: 100%;
+  }
+
+  100% {
+    background-size: 100%;
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+  }
+}
+
+/* 반대 방향 애니메이션 */
+@-webkit-keyframes scale-down-ver-bottom {
+  0% {
+    background-size: 100%;
+    background-image: url('./data/loginImage/loginbg.png');
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+  }
+
+  50% {
+    background-size: 100%;
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+  }
+
+  51% {
+    background-image: url('./data/loginImage/mainbg.png');
+    background-size: 100%;
+  }
+
+  100% {
+    background-size: 100%;
+    -webkit-transform: scaleY(0.4);
+    transform: scaleY(1);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+  }
+}
+
+@keyframes scale-down-ver-bottom {
+  0% {
+    background-size: 100%;
+    background-image: url('./data/loginImage/loginbg.png');
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+  }
+
+  50% {
+    background-size: 150%;
+    -webkit-transform: scaleY(1);
+    transform: scaleY(1);
+  }
+
+  51% {
+    background-image: url('./data/loginImage/mainbg.png');
+    background-size: 100%;
+  }
+
+  100% {
+    background-size: 100%;
+    -webkit-transform: scaleY(0.4);
+    transform: scaleY(1);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+  }
+}
+
+/* 애니메이션을 적용할 클래스 */
+.scale-up-ver-background {
+  -webkit-animation: scale-up-ver-bottom 1s ease-out forwards;
+  animation: scale-up-ver-bottom 1s ease-out forwards;
+}
+
+.scale-down-ver-background {
+  -webkit-animation: scale-down-ver-bottom 1s ease-out forwards;
+  animation: scale-down-ver-bottom 1s ease-out forwards;
+}
+
+#loginForm input,#signupForm input{
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background-color: #FFFFFD;
+  height: 36px;
+  width: 230px;
+  padding-left: 30px;
+  margin: 5px;
+}
+#loginBtn,#signupForm button{
+  border: 1px solid transparent;
+  border-radius: 15px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background-color: #f4d034;
+  height: 88px;
+  width: 88px;
+  margin-left: 60px;
+}
+#signupComplete{
+  display: none;
+    width: 500px;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    top: 150px;
+    left: -50px;
+}
+#signupComplete h1{
+  position: relative;
+  left: 0;
+}
+#signupComplete button{
+  border: 1px solid #fff;
+  border-radius: 18px;
+  padding: 10px 20px;
+  background-color: #FFCE00;
+}
+#regBtn,#findBtn{
+  background-color: transparent;
+  border: none;
+  color: #989898;
+  display: flex;
+  margin-left: 20px;
+  justify-content: left;
+
+}
+#loginBtns{
+  /* display: flex; */
+}
+.casher {
+  display: none; /* 기본적으로 숨김 */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  /* background-color: rgb(0,0,0); Fallback color */
+  background-color: rgba(0,0,0,0.0); /* Black w/ opacity */
+}
+
+#recordButton{
+  /* display: none; */
+}
+#gameModal{
+  
+}
+#unityGame{
+  position: absolute;
+  top: 75px;
+  width: 80%;
+}
+#closeGameModal{
+  position: absolute;
+  right: 50px;
+  z-index: 99999999999;
+  /* display: none; */
+}
+#game-content{
+/* width: 1786.667px; */
+  height: 900px;
+  flex-shrink: 0;
+  border-radius: 26.667px;
+  background: #FFFEFA;
+  bottom: -29.5%;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+.Speech1 {
+  /* background-color: #ffffff; */
+  background-image: url(./data/textbg.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  /* opacity: 90%; */
+  position: fixed;
+  bottom: 50px;
+  right: 18%;
+  /* margin: 15% auto; 15% from the top and centered */
+  padding: 30px 30px;
+  /* padding-top: 0px; */
+  /* border: 5px solid rgba(255, 254, 250, 0.5); */
+  border-radius: 26px;
+  width: 60%; /* Could be more or less, depending on screen size */
+  height: 200px;
+  font-size: 32px;
+  z-index: 99999;
+}
+/* .Speech1::before{
+  content: "";
+    position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+  width: 1352px;
+    height: 257px;
+    flex-shrink: 0;
+    border-radius: 26px;
+opacity: 0.9;
+background: #FFFEFA;
+
+filter: blur(1px);
+z-index: 2;
+} */
+#speechText{
+  margin: 0;
+  margin-left: 40px;
+  /* position: absolute; */
+  bottom: 150px !important;
+  z-index: 999;
+  font-weight: 500;
+  color: #373737;
+}
+
+#helper_text{
+  border: 1px solid #ffffff;
+  background-color: white;
+  border-radius: 15px;
+  padding: 15px;
+  position: relative;
+  width: 730px;
+  top:-320px;
+  right: -700px;
+
+}
+#helper_img{
+  position: relative;
+  top: -300px;
+  right: -1200px;
+  width: 250px;
+  height: 250px;
+}
+.choose{
+  /* position: relative; */
+  /* display: flex; */
+  flex-direction: column;
+  gap: 20px;
+  /* top: -600px; */
+  /* right: -80%; */
+  width: 612px;
+  height: 500px;
+  /* width: 500px; */
+  /* top: 100px; */
+  position: absolute;
+  right: -200px;
+  top: -520px;
+  justify-content: flex-end;
+}
+.choose button{
+  background: none;
+  width: 612px;
+  text-align: left;
+    /* 모든 기본 스타일을 초기화 */
+  font-size: 26px;
+  padding: 10px 50px 10px 80px;
+  /* padding-left: 90px; */
+  height: 60px;
+  border: 1px solid rgba(0, 0, 0, 0.0);
+  border-radius: 20px;
+  background-image: url(data/btnbg.png);
+  background-size: contain;
+    /* 가로는 자동, 세로는 100%로 설정 */ 
+  background-repeat: no-repeat; /* 반복되지 않도록 설정 */
+  background-position: center; /* 가로 중앙에 배치 */
+  transition: transform 0.2s ease;
+    /* 애니메이션 효과 추가 */
+
+}
+.choose button.active{
+  background-image: url(data/btn_clicked.png);
+transform: scale(1.1);
+transform-origin: left center;
+  /* x축의 시작점을 유지 */
+  /* 버튼을 1.2배 확대 */
+}
+.choose button:hover{
+  background-image: url(data/btn_clicked.png);
+  /* transform: scale(1.2); */
+}
+#recording{
+  
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background-image: url(data/recordbg.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  padding: 3px 32px;
+  /* width: 360px; */
+  height: 53px;
+  font-size: 26px;
+}
+.blinking {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+.next_btn{
+  all: unset;
+  position: absolute;
+  content: '';
+  width: 62px;
+  height: 50px;
+  background-image: url(data/next.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  right: 40px;
+  bottom: 145px;
+  animation: next_move 2s infinite;
+  }
+  
+@keyframes next_move {
+  0% {
+    bottom: 145px;
+    /* 초기 위치 */
+  }
+
+  50% {
+    bottom: 150px;
+    /* 아래로 이동 */
+  }
+
+  100% {
+    bottom: 145px;
+    /* 다시 위로 */
+  }
+}
+.npc_name{
+  border: 1px solid rgba(0, 0, 0, 0.0);
+  border-radius: 50px;
+  background-color: #ffce00;
+  padding: 17.5px 85px;
+  width: 300px;
+  height: 30px;
+  position: relative;
+  top: -50px;
+}
+/* 닫기 버튼 스타일 */
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+.close-mypage {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  /* left: 300px; */
+  z-index: 1;
+  top: 0;
+  right: 21%;
+}
+
+.close-mypage:hover,
+.close-mypage:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#openModal {
+  position: absolute;
+  right: 18%;
+  top: 10px;
+  transform: translateX(-50%);
+  padding: 5px 15px;
+  font-size: 12px;
+  cursor: pointer;
+  /* display: none; */
+}
+
+
+
+
+
+
+
+
+
+
+/*
+#bgim{
+  width: 100%;
+  height: auto;
+}
+*/
+
+
+
+.mypagemodal-bg {
+  display: none;
+  justify-content: center;  /* 중앙에 가로로 정렬 */
+  align-items: center;  /* 컨테이너의 위쪽에 정렬 */
+  position: fixed;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;  /* 스크롤을 방지하고 넘치는 콘텐츠를 숨김 */
+  background-color: rgba(0, 0, 0, 0.6);  /*회색으로 쓰지말고 블랙/화이트로 넣을 것*/
+  box-sizing: border-box;  /* 패딩을 포함한 전체 크기 계산 */
+  margin: -8px;
+  background-image: url("data/mypageimage/mypageim/mypage_background.png");
+}
+
+
+.index {
+  position: absolute;
+  width: 65px;
+  left: 224px;
+  top: 207px;
+}
+
+.indexDefault {
+  position: absolute;
+}
+
+.index2 {
+  top: 118px;
+}
+
+.index3 {
+  top: 236px;
+}
+
+.index4 {
+  top: 354px;
+}
+
+.indexSelect {
+  left: -28px;
+}
+
+.closeIndex {
+  right: 180px;
+  top: 190px;
+}
+
+
+.indexMove {
+  -webkit-transition: .5s ease-in-out;
+  transition: .5s ease-in-out;
+  cursor: pointer;
+}
+
+.indexMove:hover {
+  margin-left: -28px;
+  -webkit-transition: .5s ease-in-out;
+  transition: .5s ease-in-out;
+}
+
+
+/*메인 노트 안 내용 설정*/
+#note {
+  display: flex;
+  flex-direction: row;
+  align-items: center;  /* 이미지들을 가로로 중앙에 정렬 */
+  justify-content: space-between;
+  gap: 20px;  /* 이미지 간의 간격을 조정 */
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  box-sizing: border-box;
+  position: relative;
+  width: 1400px;
+  height: 748px;
+  background-image: url("data/mypageimage/mypageim/note_bg.png");
+}
+
+
+#pencil {
+  position: absolute;
+  bottom: 67px;
+  right: 185px;
+
+}
+
+
+/*왼쪽 프로필 박스*/
+#profileBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* 이미지들을 가로로 중앙에 정렬 */
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 748px;
+  box-sizing: border-box;
+  position: relative;
+  margin-left: 87px;
+}
+
+#profileImg {
+  position: absolute;
+  margin-top: 132px;
+}
+
+#playerName {
+  position: absolute;
+  display: flex;
+  background-color: #755A49;
+  border-radius: 32px;
+  width: 236px;
+  height: 50px;
+  margin-top: 362px;
+  align-items: center;
+  justify-content: center;
+}
+
+#playerName p {
+  font-family: 'HakgyoansimDunggeunmisoTTF-B';
+  font-size: 30px;
+  color: white;
+  margin: 0px;
+}
+
+#profileBackground {
+  display: flex;
+  width: 534px;
+  height: 443px;
+  background-image: url("data/mypageimage/mypageim/profile_bg.png");
+  margin-top: 211px;
+  justify-content: center;
+}
+
+#profileInfo {
+  display: flex;
+  width: 362px;
+  height: 176px;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 235px;
+}
+
+.backgroundDefault {
+  display: flex;
+  width: 362px;
+  height: 44px;
+  background-image: url("data/mypageimage/mypageim/profile_data_bg.png");
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.classification {
+  display: flex;
+  width: 100px;
+  flex-direction: row;
+  margin-left: 34px;
+  align-items: center;
+}
+
+.classification p {
+  margin: 0px;
+  margin-left: 12px;
+  font-family: 'Pretendard-Regular';
+  color: white;
+  font-size: 21px;
+}
+
+.info {
+  display: flex;
+  margin-right: 42px;
+  align-items: center;
+}
+
+.info p{
+  margin: 0px;
+  font-family: 'Pretendard-Regular';
+  font-size: 21px;
+}
+
+
+/*오른쪽 버튼 박스*/
+#buttonBox {
+  width: 595px;
+  height: 522px;
+  margin-right: 92.5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: space-between;
+}
+
+
+.selectOption {
+  width: 282px;
+  height: 244px;
+  display: inline-block;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+
+
+#buttonOption {
+  position: relative;
+  cursor: default;
+}
+
+.selectOption img { /* hover 뒤 애니메이션 */
+  transform: scale(1.0);
+  transition: transform .5s; /* 시간 설정 */
+}
+
+.selectOption img:hover {    /* hover 시 애니메이션 */
+  transform: scale(1.1);   /* 이미지 확대 */
+  transition: transform .5s;  /* 시간 설정 */
+}
+
+
+
+#twoButton {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.buttonSetting {
+  width: 166px;
+  height: 53px;
+  background-image: url("data/mypageimage/mypageim/yellow_btn.png");
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+}
+
+#S-icon {
+  margin-left: 30px;
+}
+
+.fontSetting {
+  margin-left: 9px;
+  font-family: 'HakgyoansimDunggeunmisoTTF-R';
+  font-weight: 100;
+  font-size: 20px;
+}
+
+#logout {
+  margin-top: 16px;
+}
+
+
+
+
+/* font-family: 'Pretendard-Regular'; */
+/* font-family: 'HakgyoansimDunggeunmisoTTF-B'; */
+
+
+
+
+
+/* 스티커북 css */
+.pageTitleGroup {
+  position: absolute;
+  display: flex;
+  margin-left: 47px;
+  height: 70px;
+  width: 312px;
+  align-items: center;  
+  top: 121px;
+}
+
+.pageTitle {
+  display: flex;
+  width: 237px;
+  height: 70px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 46px;
+}
+
+.pageTitle p {
+  margin: 0px;
+  font-family: 'HakgyoansimDunggeunmisoTTF-B';
+  font-size: 32px;
+}
+
+
+
+
+/*스티커북 css*/
+#mainSContent {
+  width: 641px;
+  height: 326px;
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  left: 563px;
+  top: 169px;
+}
+
+#rightBox {
+  width: 282px;
+  height: 326px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#imgBackground {
+  width: 244px;
+  height: 244px;
+  background-image: url("data/mypageimage/mypageim/sticker_icon_bg.png");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#infoText {
+  position: absolute;
+  width: 213px;
+  top: 23px;
+  left: 78px;
+}
+
+#stickerTextbox {
+  width: 282px;
+  height: 53px;
+  background-image: url("data/mypageimage/mypageim/sticker_name_bg.png");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'HakgyoansimDunggeunmisoTTF-B';
+  color: white;
+  font-size: 32px;
+}
+
+#leftBox {
+  width: 346px;
+  height: 314px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+#infoTextbox {
+  width: 346px;
+  height: 243px;
+  background-image: url("data/mypageimage/mypageim/sticker_speech_bubble.png");
+}
+
+.changeButton {
+  width: 127px;
+  height: 53px;
+  background-image: url("data/mypageimage/mypageim/sticker_change_btn.png");
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  justify-content: center;
+  color: white;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+#subSContent {
+  width: 1157.47px;
+  height: 169.07px;
+  display: flex;
+  position: absolute;
+  left: 132px;
+  bottom: 65.93px;
+}
+
+#star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+#cloud {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 2;
+}
+
+#subBackground {
+  width: 1120px;
+  height: 153px;
+  background-image: url("data/mypageimage/mypageim/sticker_line_bg.png");
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#line {
+  width: 1044px;
+  height: 111px;
+  background-image: url("data/mypageimage/mypageim/sticker_line.png");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#lineContent {
+  width: 1021px;
+  height: 93px;
+  display: flex;
+  flex-direction: row;
+  align-items: center; 
+  justify-content: space-between;
+  position: relative;
+}
+
+.ball-questionMark {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 85px;
+  height: 89px;
+  z-index: 2;
+}
+
+#white-background {
+  position: absolute;
+  width: 85px; /* 각 칸의 너비와 동일하게 설정 */
+  height: 89px; /* 각 칸의 높이와 동일하게 설정 */
+  background-image: url("data/mypageimage/mypageim/sticker_select_bg.png"); /* 흰색 배경 이미지 */
+  background-size: cover;
+  left: 0; /* 초기 위치 */
+  transition: left 0.5s ease; /* 부드러운 이동 애니메이션 */
+  z-index: 1; /* 흰색 배경을 다른 요소들 뒤에 위치 */
+}
+
+#infoText {
+  font-family: 'Pretendard-Regular';
+  font-size: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 설정 css */
+#settingInput {
+  width: 1050px;
+  height: 385px;
+  border-radius: 20px;
+  background-color: #FFFADD;
+  position: absolute;
+  top: 214px;
+  left: 175px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+
+.pannelSetting {
+  width: 425px;
+  height: 264px;
+}
+
+.settingForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.inputBox {
+  display: flex;
+  justify-content: space-between; 
+}
+
+.required::after {
+  content: "*";
+  color: red;
+}
+
+.titleLabel {
+  /*display: inline;*/
+  font-family: 'Pretendard-Regular';
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.writeBox {
+  width: 296px;
+  height: 34px;
+  border-radius: 50px;
+  border: solid 1px #FFDE4F;
+  font-family: 'Pretendard-Regular';
+  font-size: 20px;
+  text-indent: 20px;
+}
+
+
+
+#gender-options {
+  display: flex;
+  width: 296px;
+  justify-content: space-between;
+}
+
+.settingGenderBut {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 135px;
+  height: 34px;
+  border: 1px solid #FFDE4F;
+  border-radius: 50px;
+  background-color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 20px;
+  font-family: 'Pretendard-Regular';
+  /* 버튼 안의 텍스트 크기 설정 */
+}
+
+
+
+
+/* 슬라이더 전체 컨테이너 */
+.slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 296px;
+  height: 34px;
+  background-color: white;
+  border: 1px solid #FFDE4F;
+  border-radius: 50px;
+  overflow: hidden;
+  font-family: 'Pretendard-Regular';
+  font-size: 20px;
+  box-sizing: border-box;
+}
+
+/* 슬라이더 값 텍스트 */
+#slider-value {
+  position: absolute;
+  left: 15px; /* 텍스트가 너무 멀리 가지 않도록 위치 조정 */
+  z-index: 2;
+  color: black;
+  font-size: 20px;
+  background: none;
+  pointer-events: none;  /* 텍스트 클릭 방지 */
+}
+
+/* 슬라이더 기본 스타일 */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+  outline: none;
+}
+
+/* 슬라이더 트랙 스타일 */
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 100%;
+  border-radius: 50px; /* 좌우 끝이 둥글도록 처리 */
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(to right, #FFDE4F 0%, white 100%);
+  cursor: pointer;
+}
+
+/* 핸들 제거 */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+#volumeSlider {
+  margin: 0;
+  width: 296px;
+  height: 34px;
+  border-radius: 50px;
+}
+
+
+
+
+
+#settingBut {
+  position: absolute;
+  right: 92px;
+  bottom: 45px;
+}
+
+#SC-icon {
+  margin-left: 31px;
+}
+
+#settingInput p {
+  margin-left: 8px;
+}
+
+
+
+
+
+
+/*데이터 css*/
+#dataContent {
+  position: absolute;
+  width: 1043px;
+  height: 398px;
+  display: flex;
+  justify-content: space-between;
+  top: 244px;
+  left: 179px;
+}
+
+.dataContent img {
+  cursor: pointer;
+}
+
+.act-communitDataContent {
+  position: absolute;
+  width: 1044px;
+  height: 348px;
+  top: 244px;
+  left: 156px;
+}
+
+.act-communitTitle {
+  position: absolute;
+}
+
+.act-communitContent {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  width: 1000px;
+  height: 260px;
+  top: 88px;
+  left: 44px;
+}
+
+.act-communitContent img {
+  cursor: pointer;
+}
+
+.writeDate {
+  font-family: 'Pretendard-Regular';
+  color: #9D9D9D;
+  font-size: 15px;
+  position: absolute;
+  right: 73px;
+  bottom: 64px;
+}
+
+.subTitle {
+  margin-left: 26px;
+}
+
+.subContent {
+  position: absolute;
+  top: 197px;
+  left: 102px;
+  border-radius: 50px;
+}
+
+
+
+
+.tabcontent {
+  display: none; /* 기본적으로 모든 탭 콘텐츠는 숨김 */
+  position: relative; /* z-index가 적용되도록 설정 */
+  z-index: 10; /* 다른 요소들보b다 위에 표시되도록 설정 */
+  width: 100%; /* 전체 너비 */
+  height: 100%; /* 전체 높이 */
+  justify-content: center;  /* 중앙에 가로로 정렬 */
+  align-items: center;  /* 컨테이너의 위쪽에 정렬 */
+  margin: 0;
+  padding: 0;
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+
+#shadow_mp{
+  content: "";
+  position: absolute;
+  display: none;
+  background-image: url(data/tutorial/shadow_bg.png);
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 1920px 1080px;
+  z-index: 999;
+  pointer-events: none;
+  background-position-y: -95px;
+}
+
+.key_tutorial{
+  background-image: url(./data/key_tutorial.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 423px;
+  height: 250px;
+  top:25px;
+  position: absolute;
+  z-index: 99999999999999999;
+  display: none;
+}
+
+.key_close{
+  background-image: url(./data/key_close.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  position: relative;
+  right: -415px;
+  top: 48px;
+  width: 70px;
+  height: 40px;
+}
