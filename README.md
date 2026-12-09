@@ -28,7 +28,7 @@
 
 ### 논문 (KCI 등재)
 - **3D Education Game Development for Treatment Assistance with High-Functioning Autism**
-  - *IJACT 2024 vol.12 no.3* | **제1저자** (2024.12)
+  - *IJACT 2024 vol.12 no.3* | **제1저자** (2024.09)
   - [KCI 논문 페이지 보기](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003120342)
 
 ---
@@ -41,15 +41,14 @@
 
 ---
 
-## 핵심 트러블슈팅 및 최적화
+## 핵심 기술 구현
 
-### 1. 충돌 처리 최적화를 통한 웹 렌더링 성능 개선 (**20fps → 60fps**)
-- **문제**: 브라우저 기반 Three.js 환경에서 다수의 3D 건물·오브젝트에 물리·3차원 충돌 검사를 적용하자 연산 부하가 커져 프레임이 **20fps** 수준으로 떨어지고 이동이 끊겼습니다.
-- **해결**: 캐릭터 이동 특성에 맞춰 구조물별 3D 충돌 연산을 **바닥 평면 기반의 2D 충돌 판정**으로 전환했습니다. 이를 통해 웹 브라우저 환경에서 프레임률을 **20fps → 60fps**로 개선했습니다.
+### 1. Three.js Octree·캡슐 충돌 처리 및 수직 Raycast 판정
+- Three.js의 **Octree와 캐릭터 캡슐 교차 검사**로 3D 충돌과 위치 보정을 처리하고, **수직 Raycast**를 사용해 일부 맵의 이동 가능 영역(NavMesh)과 포털 진입을 각각 감지했습니다.
 
-### 2. Node.js API 서버와 Flask STT 서버 분리 연동
-- **문제**: 웹 서비스 API(Node.js/Express)와 음성 인식 처리(Python `SpeechRecognition`)의 런타임 생태계가 달라 단일 서버로 구성하기 어려웠습니다.
-- **해결**: Node.js 메인 서버(인증·데이터·미니게임 서빙)와 Python Flask STT 서버(`/recognize`)로 역할을 분리하고, 클라이언트 녹음 데이터를 비동기 요청으로 연동해 NPC 음성 대화 기능을 구현했습니다.
+### 2. Express API 서버와 Flask STT · CLOVA Studio 분리 연동
+- Node.js(Express) 메인 서버(인증·데이터·미니게임 서빙)와 Python Flask 서버로 역할을 분리했습니다.
+- Flask `/recognize`에서 한국어 음성을 텍스트로 변환하면 클라이언트에서 발화와 가까운 NPC 대화 선택지를 매칭하며, 로컬 Flask `/clova`에서 CLOVA Studio를 호출해 응답을 NPC 도움말과 TTS에 연결했습니다. *(실행 환경에 맞춰 클라이언트 STT/CLOVA 요청 주소를 설정해야 합니다.)*
 
 ---
 
