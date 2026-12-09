@@ -27,7 +27,7 @@
 | 2024.12.04 | ICT 프로보노 공모전 | **입선** | 과학기술정보통신부 |
 
 ### 논문 (KCI 등재)
-- **Three Dimensional(3D) Game Development for Treatment Assistance with High-Functioning Autism**
+- **Three Dimensional(3D) Education Game Development for Treatment Assistance with High-Functioning Autism**
   - *IJACT 2024 vol.12 no.3, pp. 309–316* | **제1저자** (2024.09)
   - [KCI 논문 페이지 보기](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003120342)
 
@@ -43,13 +43,11 @@
 
 ## 핵심 기술 구현 및 문제 해결
 
-### 1. Three.js 충돌 전용 레이어 분리 (**20~30fps → 60fps 개선**)
-- **문제**: 맵 전체 3D 오브젝트 파일에 물리·충돌 연산을 그대로 적용하면서 기존 60fps 화면이 **20~30fps** 수준으로 저하되었습니다.
-- **해결**: 전체 3D 오브젝트가 아닌 충돌 전용 레이어를 분리해 **Octree·캡슐 교차 검사**와 **수직 Raycast(이동 가능 영역·포털 감지)**를 적용함으로써, 동일한 충돌 판정을 유지하면서 프레임률을 **60fps**로 회복했습니다.
+### 1. Three.js Octree·캡슐 충돌 처리 및 수직 Raycast 감지
+- Three.js의 **Octree와 캐릭터 캡슐**로 3D 충돌을 처리하고, **수직 Raycast**로 이동 가능 영역과 포털을 각각 감지했습니다.
 
-### 2. 크롬 마이크 권한 차단 대응 및 AWS ALB 멀티 포트 HTTPS 적용
-- **문제**: 크롬 브라우저 업데이트 이후 HTTP 환경에서 마이크 권한이 차단되어 음성 인식(STT) 기능이 동작하지 않았고, 도메인 HTTPS 적용 후 백엔드 멀티 포트 연결 문제가 발생했습니다.
-- **해결**: AWS ACM과 Route53으로 HTTPS를 적용하고, **AWS ALB 타겟 그룹**을 통해 `443`(메인), `444`(`gio-node`), `446`(`gio-flask`), `447`(`gio-game`) 포트를 각각 HTTPS로 라우팅해 문제를 해결했습니다.
+### 2. AWS ALB 멀티 포트 HTTPS 라우팅 구성
+- AWS ALB의 HTTPS 리스너(`443`, `444`, `446`, `447`)에서 메인(`gio-lb-tg`), Node API(`gio-node`), Flask STT(`gio-flask`), 게임(`gio-game`) 요청을 각 대상 그룹으로 전달하도록 구성했습니다.
 
   <img src="docs/images/aws-alb-https.png" alt="AWS ALB 멀티 포트 HTTPS 타겟 그룹 구성" width="420" />
 
