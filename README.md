@@ -125,6 +125,7 @@ Growing-Intercommunication-Odyssey-GiO/
 | `GET` | `/api/gamescore` | Node.js | 게임 점수 조회 |
 | `POST` | `/api/gamescore` | Node.js | 게임 점수 저장 |
 | `POST` | `/recognize` | Flask | 음성 파일 텍스트 변환 (STT) |
+| `POST` | `/clova` | Flask | CLOVA AI 챗봇 응답 연동 |
 
 ---
 
