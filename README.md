@@ -27,8 +27,8 @@
 | 2024.12.04 | ICT 프로보노 공모전 | **입선** | 과학기술정보통신부 |
 
 ### 논문 (KCI 등재)
-- **3D Education Game Development for Treatment Assistance with High-Functioning Autism**
-  - *IJACT 2024 vol.12 no.3* | **제1저자** (2024.09)
+- **Three Dimensional(3D) Game Development for Treatment Assistance with High-Functioning Autism**
+  - *IJACT 2024 vol.12 no.3, pp. 309–316* | **제1저자** (2024.09)
   - [KCI 논문 페이지 보기](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003120342)
 
 ---
@@ -41,12 +41,19 @@
 
 ---
 
-## 핵심 기술 구현
+## 핵심 기술 구현 및 문제 해결
 
-### 1. Three.js Octree·캡슐 충돌 처리 및 수직 Raycast 판정
-- Three.js의 **Octree와 캐릭터 캡슐 교차 검사**로 3D 충돌과 위치 보정을 처리하고, **수직 Raycast**를 사용해 일부 맵의 이동 가능 영역(NavMesh)과 포털 진입을 각각 감지했습니다.
+### 1. Three.js 충돌 전용 레이어 분리 (**20~30fps → 60fps 개선**)
+- **문제**: 맵 전체 3D 오브젝트 파일에 물리·충돌 연산을 그대로 적용하면서 기존 60fps 화면이 **20~30fps** 수준으로 저하되었습니다.
+- **해결**: 전체 3D 오브젝트가 아닌 충돌 전용 레이어를 분리해 **Octree·캡슐 교차 검사**와 **수직 Raycast(이동 가능 영역·포털 감지)**를 적용함으로써, 동일한 충돌 판정을 유지하면서 프레임률을 **60fps**로 회복했습니다.
 
-### 2. Express API 서버와 Flask STT · CLOVA Studio 분리 연동
+### 2. 크롬 마이크 권한 차단 대응 및 AWS ALB 멀티 포트 HTTPS 적용
+- **문제**: 크롬 브라우저 업데이트 이후 HTTP 환경에서 마이크 권한이 차단되어 음성 인식(STT) 기능이 동작하지 않았고, 도메인 HTTPS 적용 후 백엔드 멀티 포트 연결 문제가 발생했습니다.
+- **해결**: AWS ACM과 Route53으로 HTTPS를 적용하고, **AWS ALB 타겟 그룹**을 통해 `443`(메인), `444`(`gio-node`), `446`(`gio-flask`), `447`(`gio-game`) 포트를 각각 HTTPS로 라우팅해 문제를 해결했습니다.
+
+  <img src="docs/images/aws-alb-https.png" alt="AWS ALB 멀티 포트 HTTPS 타겟 그룹 구성" width="420" />
+
+### 3. Express API 서버와 Flask STT · CLOVA Studio 분리 연동
 - Node.js(Express) 메인 서버(인증·데이터·미니게임 서빙)와 Python Flask 서버로 역할을 분리했습니다.
 - Flask `/recognize`에서 한국어 음성을 텍스트로 변환하면 클라이언트에서 발화와 가까운 NPC 대화 선택지를 매칭하며, 로컬 Flask `/clova`에서 CLOVA Studio를 호출해 응답을 NPC 도움말과 TTS에 연결했습니다. *(실행 환경에 맞춰 클라이언트 STT/CLOVA 요청 주소를 설정해야 합니다.)*
 
