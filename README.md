@@ -1,6 +1,7 @@
 # Growing Intercommunication Odyssey (GiO)
 
-> 홍익대학교 소프트웨어융합학과 졸업작품 *(수상작)*
+> 홍익대학교 소프트웨어융합학과 졸업작품 — **수상 3건 · KCI 등재 논문 제1저자**  
+> 개발 기간: `2024.03 ~ 2024.10` | 팀 구성: 5인 (개발 팀장, 웹 개발 기여도 96%)
 
 **GiO(Growing Intercommunication Odyssey)**는 고기능 자폐 스펙트럼 아동의 사회성 교육을 위한 웹 기반 3D 메타버스 플랫폼입니다.  
 아동은 3D 가상 세계를 탐험하며 NPC와 음성으로 대화하고 퀘스트와 미니게임을 수행함으로써 다양한 사회적 기술을 자연스럽게 학습할 수 있습니다.
@@ -9,25 +10,42 @@
 
 ---
 
-## 수상 및 성과
+## 시연 영상
 
-- **홍익대학교 소프트웨어융합학과 졸업작품 수상** *(상세 수상명 기재 예정)*
+[![GiO 시연 영상](https://img.youtube.com/vi/KHVQEQ8hsDo/hqdefault.jpg)](https://www.youtube.com/watch?v=KHVQEQ8hsDo)  
+▶ [YouTube에서 시연 영상 보기](https://www.youtube.com/watch?v=KHVQEQ8hsDo)
+
+---
+
+## 수상 및 논문
+
+### 수상 이력
+| 날짜 | 대회 | 수상 | 주최 기관 |
+| --- | --- | --- | --- |
+| 2024.06.28 | IPACT 학술대회 | **논문우수상** | 국제문화기술진흥원 |
+| 2024.11.13 | 소프트웨어융합학과 학술제 | **장려상** | 홍익대학교 세종캠퍼스 |
+| 2024.12.04 | ICT 프로보노 공모전 | **입선** | 과학기술정보통신부 |
+
+### 논문 (KCI 등재)
+- **3D Education Game Development for Treatment Assistance with High-Functioning Autism**
+  - *IJACT 2024 vol.12 no.3* | **제1저자** (2024.12)
+  - [KCI 논문 페이지 보기](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003120342)
 
 ---
 
 ## 담당 역할 (My Role)
 
-- **3D 메타버스 클라이언트 핵심 로직**: Three.js 씬 구성, 캐릭터 이동·충돌 처리 최적화, NPC 상호작용 및 텔레포트 구현
-- **백엔드 API 및 DB 연동**: Node.js(Express) 기반 인증(`bcrypt`), 마이페이지·스티커북·게임 점수 API 및 MySQL 연동
-- **음성 인식(STT) 파이프라인 연동**: 클라이언트 음성 녹음 → Python Flask STT 서버 변환 → NPC 대화 흐름 통합
+- **개발 팀장 & 3D 메타버스 클라이언트 핵심 로직**: Three.js 씬 구성, 캐릭터 이동·충돌 처리 최적화, NPC 상호작용 및 텔레포트 구현
+- **하이브리드 백엔드 아키텍처 설계**: Node.js(Express) API 서버(인증 `bcrypt`, 마이페이지·스티커북·게임 점수, MySQL)와 Python Flask STT 서버 분리 설계
+- **음성 인식(STT) & AI NPC 대화 연동**: 클라이언트 음성 녹음 → Python Flask STT 서버 변환 → NPC 대화 흐름 통합
 
 ---
 
 ## 핵심 트러블슈팅 및 최적화
 
-### 1. 3D → 2D 충돌 처리 방식 전환을 통한 웹 성능 개선
-- **문제**: 브라우저 기반 Three.js 환경에서 다수의 3D 건물·오브젝트를 대상으로 매 프레임 3차원 충돌 검사를 수행하면 연산 부하가 커져 프레임 저하 및 이동 끊김이 발생했습니다.
-- **해결**: 캐릭터 이동이 사실상 지면 위 평면 이동이라는 특성에 착안해, 전체 3D 메쉬 충돌 대신 **2D 평면(NavMesh 기반 이동 가능 영역 판정) 및 최소화된 Raycast 감지**로 충돌 처리 구조를 단순화했습니다. 이를 통해 저사양 웹 브라우저 환경에서도 안정적인 프레임과 자연스러운 이동 경험을 확보했습니다.
+### 1. 충돌 처리 최적화를 통한 웹 렌더링 성능 개선 (**20fps → 60fps**)
+- **문제**: 브라우저 기반 Three.js 환경에서 다수의 3D 건물·오브젝트에 물리·3차원 충돌 검사를 적용하자 연산 부하가 커져 프레임이 **20fps** 수준으로 떨어지고 이동이 끊겼습니다.
+- **해결**: 캐릭터 이동 특성에 맞춰 전체 3D 메쉬 충돌 대신 **2D 평면(NavMesh 기반 이동 가능 영역 판정) 및 최소화된 Raycast / 경량 충돌 감지** 구조로 전환했습니다. 이를 통해 웹 브라우저 환경에서 프레임률을 **20fps → 60fps**로 개선했습니다.
 
 ### 2. Node.js API 서버와 Flask STT 서버 분리 연동
 - **문제**: 웹 서비스 API(Node.js/Express)와 음성 인식 처리(Python `SpeechRecognition`)의 런타임 생태계가 달라 단일 서버로 구성하기 어려웠습니다.
